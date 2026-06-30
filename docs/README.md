@@ -1,6 +1,6 @@
 # Documentation Index
 
-This directory contains project documentation organized by language.
+This directory contains the project documentation grouped by language.
 
 ## English
 
@@ -13,11 +13,10 @@ This directory contains project documentation organized by language.
 - [Phase 6 - Identity Management](en/phase-6-identity-management.md)
 - [Phase 7 - Platform Conventions](en/phase-7-platform-conventions.md)
 
-## Espanol
+## Spanish
 
 - [Guia Completa del Backend](es/guia-completa-backend.md)
 
-## Notes
+## Reference
 
 - Root project overview: [../README.md](../README.md)
-- Documentation naming follows a language-first organization with consistent kebab-case file names.

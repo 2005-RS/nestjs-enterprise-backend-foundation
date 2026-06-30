@@ -1,41 +1,40 @@
 # NestJS Enterprise Backend Foundation
 
-Enterprise-grade NestJS backend foundation built as a domain-oriented modular monolith.
+Enterprise-grade NestJS backend foundation designed as a domain-oriented modular monolith.
 
-This project provides a generic backend base for large systems without coupling the codebase to a business-specific domain too early. It focuses on maintainability, strict module boundaries, security, testability, and long-term scalability.
+This repository provides a reusable application core for large systems that require strong architectural boundaries, secure identity primitives, and long-term maintainability. It is intentionally business-agnostic so future domain modules can be introduced without reworking the platform layer.
 
-## Core Characteristics
+## Overview
 
 - NestJS + TypeScript
 - TypeORM + MySQL
-- Domain-oriented modular monolith
+- Domain-first modular monolith
 - Layered modules: `presentation`, `application`, `domain`, `infrastructure`
 - JWT authentication with HttpOnly cookies
-- Refresh token rotation with revocation support
-- RBAC prepared for roles and permissions growth
+- Refresh token rotation and session revocation support
+- RBAC with roles and permissions
 - Centralized typed configuration with fail-fast validation
-- Migrations-first database workflow
+- Migrations-first persistence workflow
 - Soft delete support
-- Structured logging and baseline observability seams
-- Health checks and audit logging support
+- Structured logging, health checks, and audit logging seams
 - Reusable pagination, filtering, sorting, and transaction primitives
 
-## Current Platform Scope
+## Implemented Foundation Scope
 
-This repository currently implements a generic identity and platform foundation:
+The current platform baseline includes:
 
-- Authentication module
-- Users module
-- Roles module
-- Permissions module
-- Audit module
-- Health module
+- Authentication
+- Users
+- Roles
+- Permissions
+- Audit
+- Health
 
-It is intentionally generic so future business domains can be added on top of a stable application core.
+These modules establish the identity and platform core while preserving clear extension points for future business domains.
 
-## Architecture
+## Architectural Approach
 
-The codebase is organized by domain first and layer second:
+The codebase is organized by domain first and layer second.
 
 ```text
 src/
@@ -53,7 +52,7 @@ src/
   test/
 ```
 
-Each domain module follows the same internal structure:
+Each domain module follows the same internal layering model:
 
 ```text
 modules/<domain>/
@@ -63,46 +62,46 @@ modules/<domain>/
   infrastructure/
 ```
 
-### Architectural Rules
+### Design Principles
 
-- Business modules stay isolated by domain.
-- Controllers remain thin and delegate use-case orchestration to the application layer.
-- Domain and application logic do not depend on TypeORM or HTTP details.
-- Infrastructure contains persistence, framework adapters, and external integration concerns.
-- Common code is limited to true cross-cutting concerns.
-- CQRS is used only where it adds practical value.
-- The foundation is prepared to evolve into a monorepo later without major restructuring.
+- Domain boundaries take precedence over technical grouping.
+- Controllers remain thin and delegate orchestration to the application layer.
+- Domain and application code do not depend on HTTP or ORM details.
+- Infrastructure contains persistence, framework integration, and external adapters.
+- Cross-cutting utilities stay in `common` only when they are truly shared.
+- CQRS is applied selectively, not by default.
+- The structure is prepared for future monorepo evolution without forcing early distribution complexity.
 
-## Identity and Security Capabilities
+## Identity and Security
 
-- Access token + refresh token flow
-- Refresh token rotation with hashed storage
-- Token version support for session invalidation
-- JWT strategy reading from HttpOnly cookies
+- Access token and refresh token flow
+- Refresh token rotation with hashed persistence
+- Token version support for global session invalidation
+- Cookie-based JWT strategy
 - Role-based authorization guards
-- Permission-based authorization seam for finer-grained growth
-- Session revocation behavior aligned with user deactivation and soft deletion
+- Permission-based authorization seam for future growth
+- Session invalidation aligned with user deactivation and soft deletion
 
-## Data and Persistence Characteristics
+## Persistence and Data Modeling
 
 - MySQL as the primary relational store
 - TypeORM entities isolated to infrastructure
 - UUID identifiers across persistence entities
 - Explicit bridge entities for many-to-many relationships
-- Indexed identity tables for scalable lookup patterns
-- Soft delete support for identities where appropriate
-- Migrations-first setup instead of relying on `synchronize: true`
+- Indexed lookup paths for identity and access control flows
+- Soft delete support where lifecycle recovery and traceability matter
+- Migrations-first database management instead of relying on `synchronize: true`
 
-## Observability and Operational Foundation
+## Observability and Operational Readiness
 
-- Global exception filter with unified error shape
-- Structured request logging
+- Global exception filter with a unified error response
+- Structured HTTP request logging
 - Request tracing middleware
-- Health endpoint with database connectivity check
-- Audit logging hooks through application seams
-- Request context abstraction prepared for future `AsyncLocalStorage`
+- Health endpoint with database connectivity checks
+- Audit logging through application seams
+- Request context abstraction prepared for future `AsyncLocalStorage` adoption
 
-## Getting Started
+## Local Setup
 
 ### 1. Install dependencies
 
@@ -110,9 +109,9 @@ modules/<domain>/
 npm install
 ```
 
-### 2. Create your environment file
+### 2. Configure environment variables
 
-Copy `.env.example` to `.env` and adjust the values for your local environment.
+Create a local `.env` file from `.env.example` and adjust the values for your environment.
 
 ### 3. Run database migrations
 
@@ -144,11 +143,11 @@ npm run start:dev
 - `npm run migration:revert`
 - `npm run migration:show`
 
-## Environment Configuration
+## Configuration
 
-Configuration is centralized under `src/config/` and validated on startup.
+Configuration is centralized under `src/config/` and validated during application bootstrap.
 
-Key configuration groups:
+Configuration groups:
 
 - `app.config.ts`
 - `auth.config.ts`
@@ -157,20 +156,14 @@ Key configuration groups:
 - `queue.config.ts`
 - `env.validation.ts`
 
-The application fails fast when required environment variables are missing or when unsafe combinations are detected.
+The application fails fast when required variables are missing or when unsafe configuration combinations are detected.
 
 ## Documentation
 
-- Documentation index: [docs/README.md](docs/README.md)
+- Index: [docs/README.md](docs/README.md)
 - Spanish guide: [docs/es/guia-completa-backend.md](docs/es/guia-completa-backend.md)
 - English guide: [docs/en/complete-backend-foundation-guide.md](docs/en/complete-backend-foundation-guide.md)
 
-## Repository Positioning
+## Project Scope
 
-This is not a finished business product. It is a reusable backend platform foundation meant to accelerate future domain modules while preserving architectural discipline from day one.
-
-## Suggested Repository Name
-
-If you want a clear public-facing name, a strong option is:
-
-`nestjs-enterprise-backend-foundation`
+This repository is a backend foundation, not a finished business product. Its purpose is to provide a stable architectural baseline for future domain modules while preserving consistency, security, and maintainability from the start.
