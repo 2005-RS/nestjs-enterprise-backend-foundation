@@ -1,0 +1,11 @@
+import './common/application/contracts/pagination.contract.spec';
+import './common/auth/guards/permissions.guard.spec';
+import './common/http/filters/global-http-exception.filter.spec';
+import './common/observability/http-logging.interceptor.spec';
+import './modules/audit/application/audit-log.service.spec';
+import './modules/health/application/health-check.service.spec';
+import './modules/roles/application/role-permission-management.service.spec';
+import './modules/roles/presentation/roles.controller.spec';
+import './modules/users/application/user-role-management.service.spec';
+import './modules/users/application/users-management.service.spec';
+import './modules/users/presentation/users.controller.spec';
